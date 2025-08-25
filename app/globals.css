@@ -1,0 +1,166 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated color tokens for red/orange-red pixel art theme */
+  --background: #1a0b0b; /* Dark red background */
+  --foreground: #ff6b6b; /* Bright red-orange text */
+  --card: #2d1414; /* Dark red card background */
+  --card-foreground: #ff8a80; /* Light red-orange card text */
+  --popover: #2d1414; /* Dark red popover */
+  --popover-foreground: #ff6b6b; /* Red-orange popover text */
+  --primary: #d32f2f; /* Primary red */
+  --primary-foreground: #ffffff; /* White text on primary */
+  --secondary: #ff5722; /* Orange-red secondary */
+  --secondary-foreground: #ffffff; /* White text on secondary */
+  --muted: #3d1f1f; /* Muted dark red */
+  --muted-foreground: #ff8a80; /* Light red-orange muted text */
+  --accent: #ff3d00; /* Bright orange-red accent */
+  --accent-foreground: #ffffff; /* White text on accent */
+  --destructive: #b71c1c; /* Dark red destructive */
+  --destructive-foreground: #ffffff; /* White text on destructive */
+  --border: #4a2626; /* Red-tinted border */
+  --input: #2d1414; /* Dark red input background */
+  --ring: rgba(211, 47, 47, 0.5); /* Semi-transparent primary red ring */
+  --chart-1: #d32f2f; /* Primary red for charts */
+  --chart-2: #ff5722; /* Orange-red for charts */
+  --chart-3: #ff3d00; /* Bright orange for charts */
+  --chart-4: #f44336; /* Red variant for charts */
+  --chart-5: #ff6b6b; /* Light red for charts */
+  --radius: 0.125rem; /* Sharp pixel-art corners */
+  --sidebar: #1a0b0b; /* Dark red sidebar */
+  --sidebar-foreground: #ff6b6b; /* Red-orange sidebar text */
+  --sidebar-primary: #d32f2f; /* Primary red sidebar */
+  --sidebar-primary-foreground: #ffffff; /* White sidebar primary text */
+  --sidebar-accent: #ff5722; /* Orange-red sidebar accent */
+  --sidebar-accent-foreground: #ffffff; /* White sidebar accent text */
+  --sidebar-border: #4a2626; /* Red-tinted sidebar border */
+  --sidebar-ring: rgba(211, 47, 47, 0.5); /* Red sidebar ring */
+}
+
+.dark {
+  /* Dark mode with even more intense red/orange theme */
+  --background: #0d0404; /* Very dark red background */
+  --foreground: #ff8a80; /* Light red-orange text */
+  --card: #1a0b0b; /* Dark red card */
+  --card-foreground: #ff6b6b; /* Red-orange card text */
+  --popover: #1a0b0b; /* Dark red popover */
+  --popover-foreground: #ff8a80; /* Light red-orange popover text */
+  --primary: #ff3d00; /* Bright orange-red primary */
+  --primary-foreground: #ffffff; /* White primary text */
+  --secondary: #d32f2f; /* Red secondary */
+  --secondary-foreground: #ffffff; /* White secondary text */
+  --muted: #2d1414; /* Muted dark red */
+  --muted-foreground: #ff8a80; /* Light red-orange muted */
+  --accent: #ff5722; /* Orange-red accent */
+  --accent-foreground: #ffffff; /* White accent text */
+  --destructive: #b71c1c; /* Dark red destructive */
+  --destructive-foreground: #ffffff; /* White destructive text */
+  --border: #3d1f1f; /* Dark red border */
+  --input: #2d1414; /* Dark red input */
+  --ring: rgba(255, 61, 0, 0.5); /* Orange-red ring */
+  --chart-1: #ff3d00; /* Bright orange charts */
+  --chart-2: #d32f2f; /* Red charts */
+  --chart-3: #ff5722; /* Orange-red charts */
+  --chart-4: #f44336; /* Red variant charts */
+  --chart-5: #ff6b6b; /* Light red charts */
+  --sidebar: #0d0404; /* Very dark red sidebar */
+  --sidebar-foreground: #ff8a80; /* Light red sidebar text */
+  --sidebar-primary: #ff3d00; /* Bright orange sidebar primary */
+  --sidebar-primary-foreground: #ffffff; /* White sidebar primary text */
+  --sidebar-accent: #d32f2f; /* Red sidebar accent */
+  --sidebar-accent-foreground: #ffffff; /* White sidebar accent text */
+  --sidebar-border: #2d1414; /* Dark red sidebar border */
+  --sidebar-ring: rgba(255, 61, 0, 0.5); /* Orange sidebar ring */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Courier New", monospace; /* Pixel art font */
+    image-rendering: pixelated; /* Crisp pixel rendering */
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+  }
+
+  /* Pixel art button styles */
+  .pixel-button {
+    @apply bg-primary text-primary-foreground border-2 border-accent;
+    box-shadow: 4px 4px 0px var(--color-accent);
+    transition: all 0.1s ease;
+  }
+
+  .pixel-button:hover {
+    @apply bg-accent;
+    box-shadow: 2px 2px 0px var(--color-primary);
+    transform: translate(2px, 2px);
+  }
+
+  .pixel-button:active {
+    box-shadow: 0px 0px 0px var(--color-accent);
+    transform: translate(4px, 4px);
+  }
+
+  /* Pixel art card styles */
+  .pixel-card {
+    @apply bg-card border-2 border-accent;
+    box-shadow: 4px 4px 0px var(--color-primary);
+  }
+
+  /* Progress bar pixel style */
+  .pixel-progress {
+    @apply bg-muted border border-border;
+    height: 16px;
+    image-rendering: pixelated;
+  }
+
+  .pixel-progress-fill {
+    @apply bg-gradient-to-r from-primary to-accent;
+    height: 100%;
+    image-rendering: pixelated;
+  }
+}
