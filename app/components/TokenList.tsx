@@ -1,8 +1,9 @@
 "use client"
 import { api_profile } from "@/core/request"
 import { useWallet } from "@solana/wallet-adapter-react"
-import { PublicKey } from "@solana/web3.js"
+import { Connection, PublicKey } from "@solana/web3.js"
 import { useEffect, useState } from "react"
+const { PumpSdk  ,bondingCurvePda} = require('@pump-fun/pump-sdk');
 const metaDatas = [
 {
 "mint": "EeQeUT7sNY1chPsXHmMRX18czy6Prt7ZJHndef1cpump",
@@ -34,24 +35,45 @@ const metaDatas = [
 "market_id": null,
 "inverted": null,
 "is_currently_live": false,
+"realSol":0,
 "username": "perrito",
 "profile_image": "https://cf-ipfs.com/ipfs/QmPYvTxZWt2BmwA5aiegmfFxj2pmWYhkKUa5rkzUy6iH9R",
 "usd_market_cap": 5306.7020013019
 }
 ]
 export function TokenList() {
-  const { connected ,publicKey } = useWallet()
-
+  const { connected  } = useWallet()
+  const { publicKey } = useWallet()
+  // const publicKey = new PublicKey("Bt9jAvwbXhmLrNZfp54Y8nPHA2wqN4oPxppE7yA5xJv6")
   const [tokens, setTokens] = useState(metaDatas);
 
+  const [isLoading, setIsLoading] = useState(true);
+  const connection = new Connection("https://mainnet.helius-rpc.com/?api-key=08b88ca2-6a69-401d-9ace-83aa0db1efd1")
+  const sdk = new PumpSdk(connection);
+
+  function sleep(ms: number): Promise<void> {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
   const updateProfile = async (pk:PublicKey)=>
   {
-        console.log("publick key ::",pk)
+        // console.log("publick key ::",pk)
         const coins = await api_profile(pk.toBase58());
-        console.log("coins",coins)
+        // console.log("coins",coins)
         if(coins?.coins && coins.coins?.length > 0)
         {
+
+          for(let c of coins.coins)
+          {
+            // console.log(c)
+            
+            const { bondingCurve} = await sdk.fetchBuyState(new PublicKey((c as any).mint ), publicKey)
+            await sleep(500);
+            // console.log(bondingCurve)
+            // console.log(Number(bondingCurve.realSolReserves) , Number(bondingCurve.realTokenReserves),Number(bondingCurve.tokenTotalSupply));
+            c['realSol'] = Number(bondingCurve.realSolReserves)
+          }
           setTokens(coins.coins)
+          setIsLoading(false)
         }
   }
   useEffect(() => {
@@ -59,7 +81,7 @@ export function TokenList() {
       setTokens([])
       updateProfile(publicKey)
     }
-  }, [publicKey]);
+  }, []);
   
   if (!connected) {
     return (
@@ -75,6 +97,17 @@ export function TokenList() {
   return (
     <div>
       <h2 className="text-2xl font-bold text-accent mb-6 font-mono text-center">YOUR TOKENS</h2>
+      <div className="w-full flex justify-center items-center">
+        <div className="pixel-card p-6"  style={{display : isLoading?"":"none"}}>
+
+          {/* Market cap */}
+          <div className="mb-4">
+            <p className="text-sm text-muted-foreground font-mono mb-1">
+              Account Data Loading ...
+            </p>
+          </div>
+        </div>
+      </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {tokens.map((token, index) => (
@@ -104,13 +137,13 @@ export function TokenList() {
               <div className="flex justify-between items-center mb-1">
                 <span className="text-sm text-muted-foreground font-mono">PROGRESS</span>
                 <span className="text-sm font-bold text-primary font-mono">{
-                  token.complete ? 100 : ((1073000000000000-token.virtual_token_reserves)/10730000000000).toFixed(3)
+                  token.complete ? 100 : ((token.realSol)/85000000000).toFixed(3)
                   }%</span>
               </div>
               <div className="pixel-progress">
                 <div
                   className="pixel-progress-fill transition-all duration-300"
-                  style={{ width: `${ token.complete ? 100 : ((1073000000000000-token.virtual_token_reserves)/10730000000000).toFixed(3)}%` }}
+                  style={{ width: `${ token.complete ? 100 : ((token.realSol)/850000000).toFixed(3)}%` }}
                 ></div>
               </div>
             </div>
